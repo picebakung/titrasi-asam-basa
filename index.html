@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Interaktif Titrasi Asam Basa - SMAN 1 SoE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow: hidden;
+        }
+        /* Custom scrollbar for content panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Responsive 16:9 container safety */
+        .aspect-16-9-container {
+            aspect-ratio: 16 / 9;
+            max-height: 95vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-2 sm:p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+
+    <!-- Container Utama dengan Aspek Rasio 16:9 -->
+    <div class="aspect-16-9-container w-full max-w-7xl glass-panel rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-700/50">
+        
+        <!-- HEADER APLIKASI -->
+        <header class="h-16 border-b border-slate-800 px-6 flex items-center justify-between bg-slate-900/90 shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-emerald-400 to-teal-500 p-2 rounded-xl text-slate-950 shadow-lg shadow-teal-500/20">
+                    <i class="fa-solid fa-flask-vial text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+                        TITRASI ASAM BASA
+                    </h1>
+                    <p class="text-[10px] sm:text-xs text-slate-400 font-medium">Kelas XI Fase F • Kimia Interaktif</p>
+                </div>
+            </div>
+            
+            <!-- Informasi Penyusun -->
+            <div class="hidden md:flex flex-col items-end text-right">
+                <span class="text-xs font-semibold text-slate-200">Penyusun: Petrus Stefanus Bakung, S.Pd., M.Pd</span>
+                <span class="text-[10px] text-teal-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-school"></i> SMA Negeri 1 SoE
+                </span>
+            </div>
+            <div class="md:hidden flex items-center">
+                <span class="text-[10px] bg-teal-500/10 text-teal-300 border border-teal-500/20 px-2 py-1 rounded-full font-semibold">SMAN 1 SoE</span>
+            </div>
+        </header>
+
+        <!-- AREA UTAMA (Bagi Dua: Kiri Menu & Teori, Kanan 3D Simulator) -->
+        <main class="flex-1 flex overflow-hidden">
+            
+            <!-- SEPARUH KIRI: Menu Navigasi, Tujuan, Materi, & Evaluasi -->
+            <section class="w-1/2 border-r border-slate-800/80 flex flex-col h-full bg-slate-900/40">
+                <!-- Tab Menu Navigasi -->
+                <div class="flex border-b border-slate-800/60 bg-slate-950/40 p-2 gap-2 shrink-0">
+                    <button id="btn-tujuan" onclick="switchTab('tujuan')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 text-teal-300 border border-teal-500/30">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button id="btn-materi" onclick="switchTab('materi')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button id="btn-evaluasi" onclick="switchTab('evaluasi')" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- Wadah Konten Dinamis (Scrollable) -->
+                <div class="flex-1 overflow-y-auto p-5 custom-scrollbar relative">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="tab-content-tujuan" class="space-y-4 tab-content">
+                        <div class="bg-gradient-to-r from-teal-500/10 to-transparent p-4 rounded-2xl border-l-4 border-teal-500 mb-2">
+                            <h2 class="text-base font-bold text-teal-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i> Capaian Pembelajaran (Fase F)
+                            </h2>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Siswa mampu memahami konsep kelarutan, sifat koligatif larutan, reaksi redoks, elektrokimia, serta <span class="text-teal-300 font-semibold">reaksi asam-basa (titrasi)</span> secara kualitatif dan kuantitatif melalui metode eksperimen virtual maupun fisik.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-semibold text-slate-200">Tujuan Pembelajaran Khusus:</h3>
+                            
+                            <div class="flex gap-3 items-start bg-slate-800/30 p-3 rounded-xl border border-slate-800">
+                                <div class="bg-teal-500/20 text-teal-300 rounded-lg p-1.5 text-xs font-bold shrink-0">01</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menganalisis prinsip kerja dan prosedur pelaksanaan titrasi asam kuat dengan basa kuat secara tepat.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-800/30 p-3 rounded-xl border border-slate-800">
+                                <div class="bg-teal-500/20 text-teal-300 rounded-lg p-1.5 text-xs font-bold shrink-0">02</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Mengidentifikasi titik ekuivalen dan titik akhir titrasi menggunakan indikator asam-basa yang sesuai (seperti Fenolftalein).</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-800/30 p-3 rounded-xl border border-slate-800">
+                                <div class="bg-teal-500/20 text-teal-300 rounded-lg p-1.5 text-xs font-bold shrink-0">03</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menghitung kadar atau konsentrasi suatu larutan asam atau basa berdasarkan data hasil eksperimen titrasi.</p>
+                            </div>
+                        </div>
+
+                        <!-- Petunjuk Simulasi -->
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 mt-6">
+                            <h4 class="text-xs font-bold text-amber-400 flex items-center gap-1.5 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-circle-play"></i> Petunjuk Penggunaan Media:
+                            </h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-400 space-y-1.5 leading-relaxed">
+                                <li>Pahami <span class="text-slate-300 font-medium">Tujuan</span> dan baca ringkasan <span class="text-slate-300 font-medium">Materi</span> di panel ini.</li>
+                                <li>Eksplorasi alat titrasi pada model <span class="text-slate-300 font-medium">3D/AR di panel kanan</span> secara bebas (Gunakan mouse untuk memutar/zoom).</li>
+                                <li>Uji pemahaman Anda dengan mengerjakan 10 butir <span class="text-slate-300 font-medium">Soal Evaluasi</span> interaktif.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: MATERI TITRASI -->
+                    <div id="tab-content-materi" class="space-y-4 hidden tab-content">
+                        <!-- Sub-Navigasi Materi -->
+                        <div class="flex bg-slate-950/60 p-1 rounded-lg gap-1 border border-slate-800 text-[10px] font-semibold">
+                            <button id="btn-sub-1" onclick="switchSubMateri(1)" class="flex-1 py-1 px-2 rounded bg-teal-500/20 text-teal-300">Definisi</button>
+                            <button id="btn-sub-2" onclick="switchSubMateri(2)" class="flex-1 py-1 px-2 rounded text-slate-400 hover:text-slate-200">Alat & Indikator</button>
+                            <button id="btn-sub-3" onclick="switchSubMateri(3)" class="flex-1 py-1 px-2 rounded text-slate-400 hover:text-slate-200">Rumus Hitung</button>
+                        </div>
+
+                        <!-- Sub-Materi 1: Definisi -->
+                        <div id="sub-materi-1" class="space-y-3 sub-materi-content">
+                            <div class="bg-slate-800/20 p-3.5 rounded-xl border border-slate-800">
+                                <h3 class="text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Apa itu Titrasi Asam Basa?</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Titrasi adalah metode analisis kimia kuantitatif untuk menentukan konsentrasi suatu larutan asam atau basa dengan mereaksikannya dengan larutan standar (larutan yang telah diketahui konsentrasinya secara pasti).
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-indigo-950/40 p-3 rounded-xl border border-indigo-900/40">
+                                    <span class="text-[10px] font-bold text-indigo-400 block mb-1">TITRAN (Peniter)</span>
+                                    <p class="text-[11px] text-slate-300 leading-tight">Larutan standar yang diletakkan di dalam <span class="font-semibold text-white">Buret</span>.</p>
+                                </div>
+                                <div class="bg-emerald-950/40 p-3 rounded-xl border border-emerald-900/40">
+                                    <span class="text-[10px] font-bold text-emerald-400 block mb-1">TITRAN (Analit)</span>
+                                    <p class="text-[11px] text-slate-300 leading-tight">Larutan sampel yang dianalisis di dalam <span class="font-semibold text-white">Erlenmeyer</span>.</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-800/20 p-3.5 rounded-xl border border-slate-800">
+                                <h3 class="text-xs font-bold text-teal-300 mb-1 uppercase tracking-wider">Titik Ekuivalen vs Titik Akhir</h3>
+                                <ul class="space-y-2 text-xs text-slate-300">
+                                    <li class="flex items-start gap-1.5">
+                                        <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-[10px]"></i>
+                                        <span><strong>Titik Ekuivalen:</strong> Kondisi saat mol asam tepat bereaksi habis dengan mol basa secara stoikiometri.</span>
+                                    </li>
+                                    <li class="flex items-start gap-1.5">
+                                        <i class="fa-solid fa-circle-check text-rose-400 mt-0.5 text-[10px]"></i>
+                                        <span><strong>Titik Akhir Titrasi:</strong> Kondisi saat terjadi perubahan warna indikator yang menandakan titrasi harus dihentikan.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 2: Alat & Indikator -->
+                        <div id="sub-materi-2" class="space-y-3 hidden sub-materi-content">
+                            <h3 class="text-xs font-bold text-teal-300 uppercase tracking-wider">Perangkat Utama Titrasi</h3>
+                            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                                <div class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                                    <i class="fa-solid fa-ruler-vertical text-teal-400 text-lg mb-1"></i>
+                                    <p class="font-semibold text-slate-200">Buret & Statif</p>
+                                    <p class="text-[9px] text-slate-400 mt-1">Mengukur volume titran yang ditambahkan.</p>
+                                </div>
+                                <div class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                                    <i class="fa-solid fa-wine-glass-empty text-teal-400 text-lg mb-1"></i>
+                                    <p class="font-semibold text-slate-200">Labu Erlenmeyer</p>
+                                    <p class="text-[9px] text-slate-400 mt-1">Tempat mereaksikan analit & indikator.</p>
+                                </div>
+                                <div class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                                    <i class="fa-solid fa-droplet text-teal-400 text-lg mb-1"></i>
+                                    <p class="font-semibold text-slate-200">Indikator pH</p>
+                                    <p class="text-[9px] text-slate-400 mt-1">Zat penunjuk perubahan pH (Fenolftalein).</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-800/20 p-3 rounded-xl border border-slate-800">
+                                <h4 class="text-xs font-semibold text-slate-200 mb-1">Penggunaan Indikator Fenolftalein (PP)</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Fenolftalein tidak berwarna dalam lingkungan asam, namun akan berubah warna menjadi <span class="text-pink-400 font-bold">merah muda konstan</span> sesaat setelah mencapai atau melewati titik ekuivalen (pH sekitar 8,3 - 10).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 3: Rumus Hitung -->
+                        <div id="sub-materi-3" class="space-y-3 hidden sub-materi-content">
+                            <h3 class="text-xs font-bold text-teal-300 uppercase tracking-wider">Persamaan Reaksi Netralisasi</h3>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-center">
+                                <p class="text-xs text-slate-400 mb-1">Rumus Menghitung Konsentrasi:</p>
+                                <p class="text-lg font-bold text-teal-400 font-mono">$$V_a \times M_a \times a = V_b \times M_b \times b$$</p>
+                            </div>
+                            <div class="bg-slate-800/20 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
+                                <p class="font-semibold text-slate-200">Keterangan Variabel:</p>
+                                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                    <div><span class="text-teal-400 font-bold">$V_a, V_b$</span> : Volume Asam / Basa (mL)</div>
+                                    <div><span class="text-teal-400 font-bold">$M_a, M_b$</span> : Molaritas Asam / Basa (M)</div>
+                                    <div><span class="text-teal-400 font-bold">$a$</span> : Valensi Asam (jumlah ion $H^+$)</div>
+                                    <div><span class="text-teal-400 font-bold">$b$</span> : Valensi Basa (jumlah ion $OH^-$)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 SOAL MULTIPLE CHOICE) -->
+                    <div id="tab-content-evaluasi" class="space-y-4 hidden tab-content">
+                        <!-- Tampilan Sebelum Mulai / Hasil Akhir -->
+                        <div id="eval-intro" class="text-center py-6 space-y-4">
+                            <div class="w-16 h-16 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded-full flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-sm font-bold text-slate-200">Kuis Evaluasi Titrasi Asam Basa</h3>
+                                <p class="text-xs text-slate-400 px-4">Uji pengetahuan Anda dengan menyelesaikan 10 soal pilihan ganda berikut. Setiap soal memiliki lima opsi jawaban (A, B, C, D, E) dengan satu jawaban benar.</p>
+                            </div>
+                            <button onclick="startQuiz()" class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105">
+                                Mulai Evaluasi Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Panel Soal (Aktif saat quiz berjalan) -->
+                        <div id="quiz-panel" class="hidden space-y-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span>Progres: <strong id="question-index-text" class="text-teal-400">1/10</strong></span>
+                                <span id="quiz-timer">Waktu: <strong class="text-slate-200" id="timer-val">00:00</strong></span>
+                            </div>
+                            <!-- Bar Progres -->
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-teal-400 to-emerald-500 h-full w-[10%] transition-all duration-300"></div>
+                            </div>
+
+                            <!-- Area Pertanyaan -->
+                            <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-800 min-h-[80px]">
+                                <p id="question-text" class="text-xs sm:text-xs font-semibold text-slate-200 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Opsi Pilihan Jawaban (A-E) -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <!-- Tombol Navigasi Soal -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button id="btn-prev" onclick="prevQuestion()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors disabled:opacity-50" disabled>
+                                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                                </button>
+                                <button id="btn-next" onclick="nextQuestion()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors">
+                                    Lanjut <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Akhir Evaluasi -->
+                        <div id="quiz-result" class="hidden text-center py-4 space-y-4">
+                            <div class="inline-block relative">
+                                <svg class="w-24 h-24 transform -rotate-90">
+                                    <circle cx="48" cy="48" r="40" stroke="rgba(30, 41, 59, 0.8)" stroke-width="8" fill="transparent" />
+                                    <circle id="score-circle" cx="48" cy="48" r="40" stroke="#06b6d4" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-1000" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-xl font-bold text-white" id="score-text">0</span>
+                                    <span class="text-[10px] text-slate-400">Skor Akhir</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-slate-200" id="result-message">Hebat! Anda menyelesaikan Kuis.</h4>
+                                <p class="text-[11px] text-slate-400">Benar: <span id="correct-count" class="font-semibold text-emerald-400">0</span> • Salah: <span id="wrong-count" class="font-semibold text-rose-400">0</span></p>
+                            </div>
+                            <div class="flex gap-2 justify-center pt-2">
+                                <button onclick="restartQuiz()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs rounded-xl border border-slate-700 transition-colors">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Ulangi Kuis
+                                </button>
+                                <button onclick="switchTab('materi')" class="px-4 py-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs rounded-xl transition-colors">
+                                    Pelajari Materi Lagi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Separuh Kiri -->
+                <footer class="h-10 border-t border-slate-800 px-5 flex items-center justify-between text-[10px] text-slate-500 bg-slate-950/40 shrink-0">
+                    <span>Fase F • Kimia SMA Kelas XI</span>
+                    <span>&copy; 2026 SMAN 1 SoE</span>
+                </footer>
+            </section>
+
+            <!-- SEPARUH KANAN: Simulasi Titrasi Asam Basa 3D / AR (Full Iframe) -->
+            <section class="w-1/2 h-full flex flex-col relative bg-slate-950">
+                <!-- Label Overlay -->
+                <div class="absolute top-3 left-3 z-10 bg-slate-900/90 border border-slate-800/80 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-lg">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-200 tracking-wider uppercase flex items-center gap-1">
+                        <i class="fa-solid fa-cube text-teal-400"></i> Simulator Virtual 3D/AR
+                    </span>
+                </div>
+
+                <div class="absolute top-3 right-3 z-10 bg-slate-900/90 border border-slate-800/80 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 shadow-lg text-[10px] text-slate-400">
+                    <i class="fa-solid fa-expand text-slate-300"></i>
+                    <span>Assemblr Edu</span>
+                </div>
+
+                <!-- Iframe Container - Full Space -->
+                <div class="w-full h-full flex items-center justify-center bg-slate-900">
+                    <!-- Embed Iframe Assemblr Edu -->
+                    <iframe 
+                        src="https://viewer.assemblrworld.com/Embed/-LjlVCZx2lu9XHCfqtdQ" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen 
+                        class="w-full h-full border-0">
+                    </iframe>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SCRIPT LOGIC JAVASCRIPT -->
+    <script>
+        // Data Soal Evaluasi (10 Soal Pilihan Ganda dengan Opsi A-E)
+        const quizQuestions = [
+            {
+                q: "Metode analisis kimia kuantitatif yang digunakan untuk menentukan konsentrasi larutan asam atau basa dengan larutan standar disebut...",
+                options: [
+                    "A. Elektrolisis",
+                    "B. Titrasi Asam Basa",
+                    "C. Destilasi Fraksinasi",
+                    "D. Filtrasi Gravimetri",
+                    "E. Kromatografi Kertas"
+                ],
+                correct: 1 // Indeks opsi B (0-based)
+            },
+            {
+                q: "Zat atau larutan yang telah diketahui konsentrasinya secara pasti dan diletakkan di dalam buret dinamakan...",
+                options: [
+                    "A. Analit",
+                    "B. Destilat",
+                    "C. Titrat",
+                    "D. Titran (Larutan Standar)",
+                    "E. Katalisator"
+                ],
+                correct: 3 // Indeks opsi D
+            },
+            {
+                q: "Saat melakukan titrasi HCl dengan NaOH, indikator Fenolftalein (PP) ditambahkan ke dalam Erlenmeyer. Apa warna larutan mula-mula sebelum ditetesi NaOH?",
+                options: [
+                    "A. Merah muda",
+                    "B. Kuning cerah",
+                    "C. Tidak berwarna (jernih)",
+                    "D. Biru tua",
+                    "E. Hijau daun"
+                ],
+                correct: 2 // Indeks opsi C
+            },
+            {
+                q: "Kondisi di mana mol asam tepat habis bereaksi secara stoikiometri dengan mol basa selama proses titrasi disebut...",
+                options: [
+                    "A. Titik Akhir Titrasi",
+                    "B. Titik Jenuh Larutan",
+                    "C. Titik Ekuivalen",
+                    "D. Titik Beku Reaktan",
+                    "E. Titik Netralisasi Semu"
+                ],
+                correct: 2 // Indeks opsi C
+            },
+            {
+                q: "Jika 25 mL larutan $CH_3COOH$ dititrasi dengan larutan NaOH 0,1 M dan membutuhkan volume NaOH sebanyak 20 mL untuk mencapai titik ekuivalen. Konsentrasi asam tersebut adalah...",
+                options: [
+                    "A. 0,02 M",
+                    "B. 0,04 M",
+                    "C. 0,06 M",
+                    "D. 0,08 M",
+                    "E. 0,10 M"
+                ],
+                correct: 3 // Indeks opsi D (25 * Ma * 1 = 20 * 0.1 * 1 -> Ma = 2/25 = 0.08 M)
+            },
+            {
+                q: "Perubahan warna yang kontras dan konstan pada larutan di Erlenmeyer saat proses titrasi dihentikan mengindikasikan bahwa sistem telah mencapai...",
+                options: [
+                    "A. pH netral absolut (7,0)",
+                    "B. Titik Akhir Titrasi",
+                    "C. Penguapan maksimal titran",
+                    "D. Titik Ekuivalen teoritis",
+                    "E. Pengendapan sempurna garam"
+                ],
+                correct: 1 // Indeks opsi B
+            },
+            {
+                q: "Manakah pasangan alat laboratorium di bawah ini yang merupakan alat utama dalam rangkaian set titrasi?",
+                options: [
+                    "A. Gelas Kimia dan Pipet Tetes",
+                    "B. Labu Ukur dan Corong Kaca",
+                    "C. Buret dan Labu Erlenmeyer",
+                    "D. Tabung Reaksi dan Kaki Tiga",
+                    "E. Mortar Alung dan Gelas Ukur"
+                ],
+                correct: 2 // Indeks opsi C
+            },
+            {
+                q: "Sebanyak 10 mL larutan $H_2SO_4$ (asam kuat valensi 2) belum diketahui konsentrasinya. Diperlukan 20 mL NaOH 0,1 M untuk menetralkannya. Berapa molaritas $H_2SO_4$ tersebut?",
+                options: [
+                    "A. 0,05 M",
+                    "B. 0,10 M",
+                    "C. 0,15 M",
+                    "D. 0,20 M",
+                    "E. 0,25 M"
+                ],
+                correct: 0 // Indeks opsi A (10 * Ma * 2 = 20 * 0.1 * 1 -> 20 Ma = 2 -> Ma = 0.1 / 2 = 0.05 M)
+            },
+            {
+                q: "Indikator fenolftalein (PP) sangat cocok digunakan pada titrasi antara...",
+                options: [
+                    "A. Asam Kuat dengan Basa Kuat",
+                    "B. Asam Lemah dengan Basa Lemah",
+                    "C. Asam Kuat dengan Garam Netral",
+                    "D. Gas Oksigen dengan Gas Nitrogen",
+                    "E. Logam Aktif dengan Air"
+                ],
+                correct: 0 // Indeks opsi A
+            },
+            {
+                q: "Kurva titrasi asam kuat dengan basa kuat dicirikan dengan lonjakan pH yang sangat tajam di sekitar titik ekuivalen pada rentang pH...",
+                options: [
+                    "A. 1 - 3",
+                    "B. 4 - 10",
+                    "C. 11 - 14",
+                    "D. 2 - 5",
+                    "E. 9 - 12"
+                ],
+                correct: 1 // Indeks opsi B
+            }
+        ];
+
+        // State Aplikasi
+        let currentQuestionIdx = 0;
+        let userAnswers = Array(10).fill(null);
+        let quizActive = false;
+        let timerInterval = null;
+        let timeElapsed = 0;
+
+        // Fungsi Switch Tab Utama
+        function switchTab(tabName) {
+            // Sembunyikan semua tab content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            // Tampilkan tab terpilih
+            document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+
+            // Reset style button navigasi
+            const buttons = {
+                tujuan: document.getElementById('btn-tujuan'),
+                materi: document.getElementById('btn-materi'),
+                evaluasi: document.getElementById('btn-evaluasi')
+            };
+
+            Object.keys(buttons).forEach(key => {
+                if(key === tabName) {
+                    buttons[key].className = "flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 text-teal-300 border border-teal-500/30";
+                } else {
+                    buttons[key].className = "flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
+                }
+            });
+        }
+
+        // Fungsi Switch Sub-Materi
+        function switchSubMateri(subIdx) {
+            // Sembunyikan semua sub-materi
+            document.querySelectorAll('.sub-materi-content').forEach(el => el.classList.add('hidden'));
+            // Tampilkan sub-materi aktif
+            document.getElementById(`sub-materi-${subIdx}`).classList.remove('hidden');
+
+            // Atur style tombol aktif
+            for(let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-sub-${i}`);
+                if(i === subIdx) {
+                    btn.className = "flex-1 py-1 px-2 rounded bg-teal-500/20 text-teal-300";
+                } else {
+                    btn.className = "flex-1 py-1 px-2 rounded text-slate-400 hover:text-slate-200";
+                }
+            }
+        }
+
+        // Logic Kuis Evaluasi
+        function startQuiz() {
+            quizActive = true;
+            currentQuestionIdx = 0;
+            userAnswers = Array(10).fill(null);
+            timeElapsed = 0;
+            
+            document.getElementById('eval-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-panel').classList.remove('hidden');
+            
+            // Start Timer
+            if(timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeElapsed++;
+                const mins = Math.floor(timeElapsed / 60).toString().padStart(2, '0');
+                const secs = (timeElapsed % 60).toString().padStart(2, '0');
+                document.getElementById('timer-val').textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const currentQ = quizQuestions[currentQuestionIdx];
+            
+            // Update Nomor & Progress Bar
+            document.getElementById('question-index-text').textContent = `${currentQuestionIdx + 1}/10`;
+            const progressPercent = ((currentQuestionIdx + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Teks Pertanyaan
+            document.getElementById('question-text').textContent = currentQ.q;
+
+            // Generate Opsi
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQ.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIdx] === idx;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-2.5 rounded-xl text-xs flex items-center gap-3 transition-all duration-200 border ${
+                    isSelected 
+                    ? 'bg-teal-500/10 border-teal-400/80 text-teal-300' 
+                    : 'bg-slate-800/30 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                }`;
+                btn.onclick = () => selectOption(idx);
+
+                // Icon / Letter bullet
+                const bullet = document.createElement('span');
+                bullet.className = `w-6 h-6 rounded-lg text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                    isSelected
+                    ? 'bg-teal-400 text-slate-950 shadow-md shadow-teal-400/20'
+                    : 'bg-slate-800 text-slate-400'
+                }`;
+                bullet.textContent = String.fromCharCode(65 + idx); // A, B, C, D, E
+
+                const label = document.createElement('span');
+                // Slice the prefix "A. " from the option string
+                label.textContent = opt.substring(3);
+
+                btn.appendChild(bullet);
+                btn.appendChild(label);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update Navigasi Tombol
+            document.getElementById('btn-prev').disabled = currentQuestionIdx === 0;
+            const btnNext = document.getElementById('btn-next');
+            if(currentQuestionIdx === 9) {
+                btnNext.innerHTML = `Selesai <i class="fa-solid fa-check"></i>`;
+                btnNext.className = "px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors";
+            } else {
+                btnNext.innerHTML = `Lanjut <i class="fa-solid fa-arrow-right"></i>`;
+                btnNext.className = "px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors";
+            }
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQuestionIdx] = optIdx;
+            showQuestion();
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if(currentQuestionIdx < 9) {
+                currentQuestionIdx++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            quizActive = false;
+            clearInterval(timerInterval);
+
+            // Hitung Skor
+            let score = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            userAnswers.forEach((ans, idx) => {
+                if(ans === quizQuestions[idx].correct) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            score = correct * 10; // Maksimum skor 100
+
+            // Sembunyikan panel kuis, tampilkan hasil
+            document.getElementById('quiz-panel').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            // Render Result
+            document.getElementById('score-text').textContent = score;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+
+            // Atur Pesan Berdasarkan Hasil
+            const msgEl = document.getElementById('result-message');
+            if(score === 100) {
+                msgEl.textContent = "Sempurna! Anda Menguasai Titrasi.";
+            } else if(score >= 75) {
+                msgEl.textContent = "Luar Biasa! Hasil yang Sangat Baik.";
+            } else if(score >= 50) {
+                msgEl.textContent = "Bagus! Terus Belajar dan Mencoba.";
+            } else {
+                msgEl.textContent = "Ayo Pelajari Kembali Materi Titrasi.";
+            }
+
+            // Animate SVG Circle Score (radius=40, circumference = 2 * pi * r = ~251.2)
+            const circumference = 251.2;
+            const offset = circumference - (score / 100) * circumference;
+            setTimeout(() => {
+                document.getElementById('score-circle').style.strokeDashoffset = offset;
+            }, 100);
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // Jalankan Halaman Utama Saat Pertama kali Dimuat
+        window.onload = function() {
+            switchTab('tujuan');
+        };
+    </script>
+</body>
+</html>
